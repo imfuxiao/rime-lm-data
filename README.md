@@ -16,7 +16,8 @@
 
 | 下载源 | 适用网络 | 直接下载链接 |
 | :--- | :--- | :--- |
-| **CNB Release（推荐国内用户）** | 中国大陆高速直连 | [`https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/v3.0.0/lm.bin`](https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/v3.0.0/lm.bin) |
+| **CNB Release（推荐国内用户，始终最新）** | 中国大陆高速直连 | [`https://cnb.cool/ihsiao/rime-lm-data/-/releases/latest/download/lm.bin`](https://cnb.cool/ihsiao/rime-lm-data/-/releases/latest/download/lm.bin) |
+| **CNB Release（固定版本）** | 中国大陆高速直连 | [`https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/v3.0.0/lm.bin`](https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/v3.0.0/lm.bin) |
 | **GitHub Release（始终最新）** | 全球 CDN | [`https://github.com/imfuxiao/rime-lm-data/releases/latest/download/lm.bin`](https://github.com/imfuxiao/rime-lm-data/releases/latest/download/lm.bin) |
 | **GitHub Release（固定版本）** | 全球 CDN | [`https://github.com/imfuxiao/rime-lm-data/releases/download/v3.0.0/lm.bin`](https://github.com/imfuxiao/rime-lm-data/releases/download/v3.0.0/lm.bin) |
 

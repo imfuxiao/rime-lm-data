@@ -151,9 +151,10 @@ def main() -> None:
     meta["release_tag"] = tag
     meta["packaged_at_utc"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     meta["downloads"] = {
+        "cnb_latest": "https://cnb.cool/ihsiao/rime-lm-data/-/releases/latest/download/lm.bin",
+        "cnb_versioned": f"https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/{tag}/lm.bin",
         "github_latest": "https://github.com/imfuxiao/rime-lm-data/releases/latest/download/lm.bin",
         "github_versioned": f"https://github.com/imfuxiao/rime-lm-data/releases/download/{tag}/lm.bin",
-        "cnb_versioned": f"https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/{tag}/lm.bin",
     }
 
     manifest_file = args.dist_dir / "lm-manifest.json"

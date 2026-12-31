@@ -230,7 +230,8 @@ def build_release_notes(manifest: Dict, tag: str) -> str:
 适用于 [`rime-lm`](https://github.com/imfuxiao/rime-lm) 插件及元书输入法（Hamster3）等支持该模型的 Rime 前端。
 
 ### 直接下载地址
-- **CNB 国内高速下载**：`https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/{tag}/lm.bin`
+- **CNB 国内高速下载（始终最新）**：`https://cnb.cool/ihsiao/rime-lm-data/-/releases/latest/download/lm.bin`
+- **CNB 国内高速下载（固定版本）**：`https://cnb.cool/ihsiao/rime-lm-data/-/releases/download/{tag}/lm.bin`
 - **GitHub 下载（始终最新）**：`https://github.com/imfuxiao/rime-lm-data/releases/latest/download/lm.bin`
 - **GitHub 下载（固定版本）**：`https://github.com/imfuxiao/rime-lm-data/releases/download/{tag}/lm.bin`
 
