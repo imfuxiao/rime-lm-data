@@ -1,0 +1,15 @@
+main:
+  push:
+    - docker:
+        image: python:3.11-slim
+      stages:
+        - name: Verify training & release scripts syntax
+          script: python3 -m py_compile train/*.py scripts/*.py
+
+$:
+  tag_push:
+    - docker:
+        image: python:3.11-slim
+      stages:
+        - name: Verify scripts syntax
+          script: python3 -m py_compile train/*.py scripts/*.py
