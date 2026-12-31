@@ -1,3 +1,41 @@
+.release_sync: &release_sync
+  docker:
+    image: python:3.11-slim
+  stages:
+    - name: Verify scripts & sync release artifacts from GitHub Release
+      script: |
+        set -eu
+        apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+        python3 -m py_compile train/*.py scripts/*.py
+        TAG="${CNB_BRANCH}"
+        mkdir -p dist
+        GH_BASE="https://github.com/imfuxiao/rime-lm-data/releases/download/${TAG}"
+        PROXY_BASE="https://ghfast.top/${GH_BASE}"
+        for FN in lm-manifest.json lm.bin.sha256 lm.bin; do
+          echo "[cnb-sync] Downloading ${FN} for ${TAG}..."
+          if ! curl -fL --connect-timeout 15 --retry 3 -o "dist/${FN}" "${GH_BASE}/${FN}"; then
+            echo "[cnb-sync] Direct GitHub slow/unreachable, falling back to mirror for ${FN}..."
+            curl -fL --connect-timeout 15 --retry 3 -o "dist/${FN}" "${PROXY_BASE}/${FN}"
+          fi
+        done
+        (cd dist && sha256sum -c lm.bin.sha256)
+        python3 scripts/package_release.py --model dist/lm.bin --dist-dir dist --tag "${TAG}"
+
+    - name: Create CNB Release
+      type: git:release
+      options:
+        overlying: true
+        latest: true
+        description: "Rime 语言模型数据文件（lm.bin，放入 RimeSharedSupport/lm.bin 重新部署即可生效）"
+
+    - name: Upload lm.bin release attachments
+      image: cnbcool/attachments:latest
+      settings:
+        attachments:
+          - ./dist/lm.bin
+          - ./dist/lm.bin.sha256
+          - ./dist/lm-manifest.json
+
 main:
   push:
     - docker:
@@ -5,11 +43,11 @@ main:
       stages:
         - name: Verify training & release scripts syntax
           script: python3 -m py_compile train/*.py scripts/*.py
+  web_trigger:
+    - name: "web_trigger-release"
+      <<: *release_sync
 
 $:
   tag_push:
-    - docker:
-        image: python:3.11-slim
-      stages:
-        - name: Verify scripts syntax
-          script: python3 -m py_compile train/*.py scripts/*.py
+    - name: "tag-push-release"
+      <<: *release_sync

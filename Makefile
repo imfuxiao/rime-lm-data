@@ -23,8 +23,9 @@ package:
 
 release: package
 	git tag -f "$(TAG)"
-	git push origin main --tags
-	git push cnb main --tags
+	git push origin main
+	git push origin -f "$(TAG)"
+	git push cnb main
 	python3 scripts/publish_release.py --tag "$(TAG)"
 
 clean:

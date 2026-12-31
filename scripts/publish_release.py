@@ -157,6 +157,18 @@ def publish_cnb_release(
                 "make_latest": "true",
             },
         )
+        if st_create == 403 and "repo-release:rw" in str(rel):
+            print(
+                f"[cnb] Local git token lacks 'repo-release:rw'; triggering CNB cloud tag_push pipeline (.cnb.yml) for {tag}...",
+                flush=True,
+            )
+            subprocess.run(["git", "push", "cnb", f":refs/tags/{tag}"], check=False)
+            subprocess.run(["git", "push", "cnb", tag], check=True)
+            print(
+                f"[cnb] Triggered CNB tag_push release sync -> https://cnb.cool/{cnb_repo}/-/releases",
+                flush=True,
+            )
+            return
         if st_create not in (200, 201) or "id" not in rel:
             raise RuntimeError(f"[cnb] Failed to create release {tag}: status={st_create} resp={rel}")
         rel_id = rel["id"]
